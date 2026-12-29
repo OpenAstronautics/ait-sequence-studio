@@ -1,5 +1,7 @@
 # AIT Sequence Studio 0.1.1 · Windows x64 桌面预览
 
+[开发简报与编译器接入计划](docs/DEVELOPMENT-STATUS.zh-CN.md) · [构建与验证](DEVELOPMENT.md) · [工作区审计](UI-AUDIT-0.1.1.md)
+
 本版本承接 Meridian 0.8 的文件工作区，使用 Rust、Tauri 2、WebView2 和公用 AIT UI、AIT SDK。这是本地桌面应用，使用合成数据完成开发验证，尚未做实际内网验收。原型目录保留。
 
 ## 开始使用
