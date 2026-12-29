@@ -1,0 +1,65 @@
+import { type ReactNode } from "react";
+export type PanelResizeHandleProps = {
+    label: string;
+    value: number;
+    min: number;
+    max: number;
+    onChange: (value: number) => void;
+    onCommit?: (value: number) => void;
+    onReset?: () => void;
+    orientation?: "vertical" | "horizontal";
+    step?: number;
+    precision?: number;
+    unitsPerPixel?: (handle: HTMLElement) => number;
+    className?: string;
+    title?: string;
+    controls?: string;
+    children?: ReactNode;
+};
+export declare function PanelResizeHandle({ label, controls, value, min, max, onChange, onCommit, onReset, orientation, step, precision, unitsPerPixel, className, title, children, }: PanelResizeHandleProps): import("react").JSX.Element;
+export type SidebarProps = {
+    label: string;
+    heading?: ReactNode;
+    children: ReactNode;
+    collapsed?: boolean;
+    onCollapsedChange?: (collapsed: boolean) => void;
+    toggleLabel?: string;
+    toggleContent?: ReactNode;
+    showContentWhenCollapsed?: boolean;
+    resize?: PanelResizeHandleProps;
+    className?: string;
+    contentClassName?: string;
+    headingClassName?: string;
+    width?: number;
+    collapsedWidth?: number;
+};
+export declare function Sidebar({ label, heading, children, collapsed, onCollapsedChange, toggleLabel, toggleContent, showContentWhenCollapsed, resize, className, contentClassName, headingClassName, width, collapsedWidth, }: SidebarProps): import("react").JSX.Element;
+export type PanelTab<Id extends string = string> = Readonly<{
+    id: Id;
+    label: string;
+    content: ReactNode;
+    disabled?: boolean;
+}>;
+export type BottomPanelProps<Id extends string> = {
+    label: string;
+    tabs: readonly PanelTab<Id>[];
+    activeTab: Id;
+    onTabChange: (id: Id) => void;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    toggleLabel?: string;
+    className?: string;
+};
+export declare function BottomPanel<Id extends string>({ label, tabs, activeTab, onTabChange, open, onOpenChange, toggleLabel, className, }: BottomPanelProps<Id>): import("react").JSX.Element;
+export type AIPanelProps = {
+    label: string;
+    open: boolean;
+    onOpenChange?: (open: boolean) => void;
+    toggleLabel?: string;
+    toggleContent?: ReactNode;
+    status?: ReactNode;
+    context?: ReactNode;
+    children?: ReactNode;
+    className?: string;
+};
+export declare function AIPanel({ label, open, onOpenChange, toggleLabel, toggleContent, status, context, children, className, }: AIPanelProps): import("react").JSX.Element;

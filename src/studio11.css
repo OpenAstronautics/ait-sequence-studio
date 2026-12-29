@@ -1,0 +1,101 @@
+/* Menus use the shared MenuBar sizing and focus behavior. */
+.menus11{display:flex;min-width:max-content}
+.menus11 .ait-ui-menubar__popup{width:max-content;min-width:224px;max-height:calc(100dvh - 46px);z-index:95;grid-template-columns:minmax(0,1fr)}
+.menus11 .ait-ui-menubar__popup button{position:relative;font-size:13px;padding-inline:9px;gap:9px;min-height:31px}
+.menus11 .ait-ui-menubar__popup button b{font-weight:400;min-width:0;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.menus11 .ait-ui-menubar__popup button kbd,.menus11 .outArrow{margin-left:auto;padding-left:16px;font:12px 'Segoe UI',sans-serif;color:var(--minor)}
+.menus11 .outArrow{padding:0;height:14px;width:14px}
+.menus11 button.section11{margin-top:9px}
+.menus11 button.section11:before{content:"";position:absolute;height:1px;left:7px;right:7px;top:-5px;background:var(--line)}
+.menus11 .ait-ui-menubar__popup button:focus-visible{outline:1px solid var(--teal);background:var(--pick)}
+.menus11 .fly11{position:fixed;z-index:96;max-height:calc(100dvh - 12px)}
+.menus11 button[aria-disabled=true]:hover{color:inherit;background:transparent}
+@media(max-width:1150px){.studio .menus11 .ait-ui-menubar__group>button{padding-inline:6px;font-size:13px}}
+@media(max-width:930px){.studio .meridianTitle .projectChoice{max-width:100%;margin-inline:1px;padding-inline:5px}.studio .meridianTitle .ait-window-buttons button{width:36px}.studio .menus11 .ait-ui-menubar__group>button{padding-inline:5px}}
+
+/* A scoped file search. The results alone own selection while a query is active. */
+.fileFilter,.dockFind{display:flex;align-items:center;color:var(--minor);min-width:0;flex:none}
+.fileFilter{height:29px;gap:5px;padding:0 4px 0 7px;margin:1px 8px 7px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.fileFilter:focus-within{border-color:var(--teal)}
+.nav8 .fileFilter input,.toolDock .dockFind input{flex:1;min-width:0;width:0;height:100%;padding:0;background:none;outline:none;box-shadow:none;border:0;color:var(--fg);font-size:12.5px}
+.fileFilter input::placeholder,.dockFind input::placeholder{color:var(--minor);opacity:.8}
+.fileFilter small{font:11px var(--mono)}
+.fileFilter button:has(>svg){min-height:20px;padding:2px;color:var(--minor)}
+.nav8 mark,.dockLaunch mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--fg);font-weight:650;border-radius:2px}
+.filterEmpty{display:flex;flex-direction:column;align-items:center;gap:9px;padding:28px 6px;color:var(--minor);font-size:13px}
+.filterEmpty button{color:var(--teal)}
+
+/* Pulse field-tools.js and desktop.css, implemented on the public DockTabs. */
+.studio.dockWide .ait-ui-workbench__ai{position:absolute;inset:0;width:100%!important;max-width:100%;z-index:16}
+.toolDock .dockHeader{height:45px;padding:6px 6px 6px 8px;flex:none;gap:2px;background:var(--paper);border-bottom:1px solid var(--line)}
+.toolDock .dockHeader .ait-tabs{flex:1;gap:2px;min-width:0}
+.toolDock .dockHeader [role=tablist]{gap:3px;flex:0 1 auto;scrollbar-width:none;overflow-x:auto}
+.toolDock .dockHeader button{padding:4px;min-width:0;height:28px;border-radius:7px;border:none;background:transparent;color:var(--minor);outline-offset:-2px}
+.toolDock .dockHeader>.plain,.toolDock #dockAdd{width:26px}
+.toolDock .dockHeader>.plain:first-of-type{margin-left:auto}
+.toolDock #dockAdd{font-size:19px;line-height:1}
+.toolDock .dockHeader button:hover,.toolDock .dockLaunch button:hover{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}
+.toolDock .dockHeader .ait-tab{min-width:min(94px,100%);width:155px;max-width:100%;padding:0 2px;border-radius:8px;flex-shrink:1;gap:0}
+.toolDock .dockHeader .ait-tab:has([aria-selected=true]){background:color-mix(in srgb,var(--fg) 9%,var(--paper))}
+.toolDock .dockHeader [role=tab]{flex:1;justify-content:start;font-size:12px;gap:6px;overflow:hidden}
+.toolDock .dockHeader [role=tab][aria-selected=true]{background:none;color:var(--fg);font-weight:600}
+.toolDock .dockHeader button[data-tab-close]{width:21px;height:21px;opacity:0;padding:3px;font-size:16px}
+.toolDock .dockHeader :is(.ait-tab:has([aria-selected=true]),.ait-tab:hover,.ait-tab:focus-within) button[data-tab-close]{opacity:.88}
+.toolDock .dockHeader [role=tab]:before{content:"";flex:none;background:currentColor;width:15px;height:15px;mask:var(--tab-symbol) center/contain no-repeat}
+.studio .toolDock .dockHome{overflow:auto;overscroll-behavior:contain;padding:8px 18px;container-type:inline-size}
+.dockLaunch{margin:auto;width:100%;max-width:610px;padding:16px 0 48px}
+.dockFind{gap:9px;padding:4px 13px;background:color-mix(in srgb,var(--fg) 8%,var(--paper));border-radius:30px;height:40px}
+.toolDock .dockFind input{height:32px;font-size:13px}
+.dockFind:focus-within{box-shadow:0 0 0 1px var(--teal)}
+.dockLaunch h3{margin:25px 2px 12px;font-size:12px;color:var(--minor);font-weight:600}
+.dockCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dockLaunch button{border:none;background:transparent;color:var(--minor);outline-offset:-2px}
+.dockCards button{background:color-mix(in srgb,var(--fg) 5%,var(--paper));flex-direction:column;gap:11px;font-size:12px;align-items:flex-start;justify-content:space-between;padding:13px 10px;border-radius:12px;color:var(--fg);white-space:normal;min-width:0;min-height:77px;text-align:left}
+.dockCards button span{font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+@container (width < 338px){.dockCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dockResults button{text-align:left;width:100%;gap:12px;padding:9px 8px;border-radius:9px;justify-content:flex-start;min-width:0}
+.dockResults button span{min-width:0;display:grid;gap:3px}
+.dockResults :is(strong,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dockResults strong{color:var(--fg);font-weight:500}
+.dockResults small{font-size:11px;color:var(--minor)}
+.toolDock .ait-assistant-head strong{display:none}
+.toolDock .ait-assistant-head small{color:var(--teal);font-size:11px}
+.toolDock .ait-assistant-head small:before{content:'●';font-size:9px;margin-right:6px}
+.toolDock .dockQuery{padding:10px 12px}
+.inspector.wideDock .toolPage>.toolScroll,.inspector.wideDock .toolPage>.dockFoot,.inspector.wideDock .dockQuery{width:min(100%,870px);margin-inline:auto}
+
+/* About has its own compact surface, without a settings form around AboutPanel. */
+dialog.dlg-about{background:var(--paper);width:min(465px,95vw);border-radius:12px;padding:16px;overflow:auto}
+.dlg-about .aboutClose{position:absolute;top:9px;right:10px;border:0;background:none;color:var(--minor)}
+.dlg-about .aboutClose:hover{background:var(--pick)}
+.meridian-about{display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;gap:23px;min-height:min(396px,calc(100vh - 76px));color:var(--fg)}
+.product-id{margin-top:auto}
+.product-id img{display:block;margin:0 auto 12px}
+.meridian-about .product-id h1{font:650 25px/1.25 "Segoe UI",sans-serif;letter-spacing:-.55px;margin:0 0 5px}
+.version-number{color:var(--minor);font:14px/1.3 "Segoe UI",sans-serif}
+.product-links{display:grid;gap:4px;font-size:13px;overflow-wrap:anywhere;max-width:100%;line-height:1.55;user-select:text}
+.product-links span{color:var(--minor);font-size:12px}
+.product-links span:nth-of-type(2){margin-top:10px}
+.product-links a{color:var(--teal);text-decoration:none}
+.product-links a:hover{text-decoration:underline}
+.product-links strong{font-weight:500}
+.about-actions{margin-top:auto;align-self:flex-end}
+.about-actions button,.meridian-meta .about-back{border:0;background:transparent;color:var(--teal);padding:7px 12px;border-radius:7px;font-size:13px;cursor:pointer}
+.meridian-meta .about-back{margin-bottom:10px}
+.about-actions button:hover,.meridian-meta .about-back:hover{background:var(--pick)}
+.dlg-about .ait-info{user-select:text}
+.dlg-about .ait-info footer{border:none;background:transparent;padding:8px 0 0}
+.dockHeader [data-tab-id^="blank"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h16v16H4z%20M8%2012h8%20M12%208v8%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="review"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%204H4v16h16v-9%20M10%2011l8-8%203%203-8%208-4%201z%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="command"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%205Q7%202%202%205v15q5-3%2010%200%205-3%2010%200V5Q17%202%2012%205v15%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="impact"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v18h18%20M8%2017V9%20M13%2017V5%20M18%2017v-6%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="source"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%202h10l5%205v15H5z%20M14%202v6h6%20M9%2012h7%20M9%2016h7%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="lookup"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M17%2010a7%207%200%201%201-14%200%207%207%200%201%201%2014%200%20M15%2015l6%206%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="row"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h18v16H3z%20M3%209h18%20M3%2014h18%20M9%204v16%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="check"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M6%204h12v17H6z%20M9%204V2h6v2%20M9%2013l2%202%204-5%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="log"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012a9%209%200%201%201%203%207%20M3%205v7h6%20M12%207v5l4%203%22%2F%3E%3C%2Fsvg%3E")}
+.dockHeader [data-tab-id^="chat"]{--tab-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h18v13H10l-6%204V4z%20M8%209h8%20M8%2013h4%22%2F%3E%3C%2Fsvg%3E")}
+
+@media(max-width:850px){
+ .studio .ait-ui-workbench__sidebar:has(.nav8):not(:has(.listing8)){position:relative;box-shadow:none}
+}

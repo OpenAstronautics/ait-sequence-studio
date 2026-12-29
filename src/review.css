@@ -1,0 +1,110 @@
+/* AIT UI DockTabs, the same strip as the editor, hosts contextual product tools. */
+.studio.railClosed .ait-ui-workbench__ai{display:none;width:0!important}
+.toolDock{background:var(--paper);container-name:tools;container-type:inline-size;font-size:13px;--gut:15px}
+.toolDock .dockHeader,.toolDock .toolTitle,.toolDock .reviewLegend,.toolDock .proofActions,.toolDock .fieldSwitch,.toolDock .verdictBar,.toolDock .dockFoot,.toolDock .valueChoice,.toolDock .refCount,.toolDock .refFile>div,.toolDock .ruleEvidence{display:flex;align-items:center;min-width:0;gap:7px}
+.toolDock .toolPage,.toolDock .dockQuery:not([hidden]){display:flex;flex:1 1 0;min-height:0;flex-direction:column;overflow:hidden}
+.toolDock .toolScroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;overflow-wrap:anywhere}
+.toolDock .reviewPart,.toolDock .reviewStatus,.toolDock .pairProof{padding:15px var(--gut);border-bottom:1px solid var(--line)}
+.toolDock .reviewPart:last-child{border-bottom:0}
+.toolDock .toolTitle{margin-bottom:10px;min-height:24px}
+.toolDock .toolTitle strong{font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toolDock .toolTitle>small{flex:none}
+.toolDock .toolTitle button,.toolDock .proofActions button,.toolDock .fieldSwitch button,.toolDock .refFile button{min-height:25px;padding:3px 6px;font-size:12px}
+.toolDock svg{width:15px;height:15px}
+.toolDock .plain{color:var(--teal)}
+.reviewStatus .toolTitle{margin-bottom:8px}
+.reviewStatus .toolTitle button{margin-right:-5px}
+.reviewStatus .reviewTrack{display:flex;height:5px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--minor) 25%,transparent)}
+.reviewTrack span:first-child{background:var(--green)}.reviewTrack span+span{background:var(--gold)}
+.reviewLegend{font-size:12px;color:var(--minor);margin-top:10px;white-space:nowrap}
+.toolDock .reviewLegend{gap:15px}.reviewLegend b{margin-left:3px;color:var(--fg);font:600 13px var(--mono)}
+.reviewLegend span:first-child b{color:var(--green)}.reviewLegend span:nth-child(2) b{color:var(--gold)}
+.reviewKind{background:color-mix(in srgb,currentColor 13%,transparent);padding:2px 7px;border-radius:4px;color:var(--blue);font-weight:600;flex:none;font-size:12px}
+.reviewKind.kind2{color:var(--green)}.reviewKind.kind3{color:var(--red)}
+.diffProof{display:grid;align-items:center;gap:9px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin:14px 0 10px}
+.diffProof>div{background:var(--stripe);border:1px solid var(--line);border-radius:5px;min-width:0;padding:10px 11px;align-self:stretch}
+.diffProof small{display:block;margin-bottom:7px}.diffProof>svg{color:var(--minor)}
+.diffProof strong{display:block;white-space:pre-wrap;font-size:17px;font-weight:650;line-height:1.42}
+.diffProof .was strong{color:var(--red)}.diffProof .became strong{color:var(--green)}
+.toolDock .proofActions{flex-wrap:wrap;gap:5px}
+.toolDock .proofActions button{padding:5px 8px}
+.toolDock .proofActions button:last-child{margin-right:-6px}
+.toolDock .fieldSwitch{overflow:auto;gap:5px;margin:8px 0}
+.toolDock .fieldSwitch button{max-width:170px;white-space:normal;overflow-wrap:anywhere}
+.toolDock .fieldSwitch button.sel{border-color:var(--teal)}
+.wholeDiff>div{display:grid;gap:10px;grid-template-columns:minmax(45px,30%) 1fr;padding:6px 0}
+.wholeBtn{margin-top:10px;width:100%}
+.reviewPart .lockedReason{color:var(--gold);font-size:12px}
+.toolDock .verdictBar button{flex:1;height:34px;padding:4px 6px}
+.verdictBar button.sel{color:var(--green);border-color:currentColor;background:color-mix(in srgb,currentColor 10%,transparent)}
+.verdictBar button.sel.ask{color:var(--gold)}
+.memoBox{width:100%;margin:10px 0 5px;min-height:72px;max-height:260px;background:var(--strip);padding:9px;resize:vertical;line-height:1.55;font-size:13px}
+.sessionHint{display:block;line-height:1.55}
+.dockFoot{background:var(--stripe);border-top:1px solid var(--line);flex:none;padding:12px var(--gut)}
+.dockFoot button{height:34px;min-width:34px}.dockFoot .primary{flex:1}
+.toolDock .emptyTool{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:42px 16px;color:var(--minor)}
+.toolDock .emptyTool>svg{width:26px;height:26px;color:var(--teal)}
+.emptyTool strong{font-size:14px;color:var(--fg)}
+.emptyTool p{font-size:12px;margin:0 0 6px}
+.impactBars{display:grid;gap:3px;padding:8px 0}
+.impactBars button{display:grid;grid-template-columns:minmax(50px,.55fr) 1fr 33px;gap:10px;min-width:0;border:none;padding:8px;width:100%;text-align:left;font-size:12px}
+.impactBars button span{overflow:hidden;text-overflow:ellipsis}.impactBars button strong{text-align:right}
+.impactBars button em{display:block;width:100%;background:var(--line);height:6px;border-radius:3px;overflow:hidden}
+.impactBars button b{display:block;height:6px;background:var(--blue)}.impactBars .sel b{background:var(--teal)}
+.valueChoice button{flex:1;align-items:flex-start;flex-direction:column;white-space:normal;overflow-wrap:anywhere;padding:8px 10px;text-align:left}
+.valueChoice button.sel{border-color:var(--teal)}
+.refsBoard{margin-top:12px}
+.refsBoard select{width:100%;font-size:13px}
+.refCount{margin:12px 0 5px;font-size:12px}
+.refCount b,.searchVal{color:var(--teal)}
+.refFile{padding:11px 0;border-top:1px solid var(--line);margin-top:9px}
+.refFile strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toolDock .refFile>div:last-child{margin-top:4px;flex-wrap:wrap;gap:3px}
+.refFile button svg{width:12px;height:12px}.refFile button{font-family:var(--mono)}
+.logEntry p{margin:8px 0;padding-left:9px;border-left:2px solid var(--teal);white-space:pre-wrap}
+.logEntry>small,.logEntry>button{display:block;margin-top:9px;font-size:12px}
+.toolDock .sourceInfo,.toolDock .pairProof{padding:16px var(--gut);margin:0;border-bottom:1px solid var(--line)}
+.toolDock .sourceInfo h3,.toolDock .pairProof h3{font-size:14px;margin:0 0 12px}
+.pairProof strong{font-size:13px;color:var(--teal)}.pairProof p{margin:6px 0 10px;color:var(--minor)}
+.toolDock .sourceInfo .plain{white-space:normal;justify-content:start;padding-left:0}
+.issueDetail{margin-top:12px;padding:10px;background:var(--stripe);border-radius:4px}
+.issueDetail p{margin:6px 0}.issueDetail .toolTitle{margin-bottom:3px}
+.toolDock .ruleEvidence{flex-wrap:wrap;font-size:12px;margin-top:10px}
+.toolDock .dockQuery[hidden]{display:none!important}
+.toolDock .ait-assistant{min-height:0;height:100%;font-size:13px;width:100%}
+.toolDock .ait-assistant :is(button,textarea){color:var(--fg);font:inherit}
+.toolDock .ait-assistant button.main{background:var(--teal);color:var(--ait-on-fill)}
+.toolDock .ait-assistant-head{justify-content:space-between}
+.toolDock .ait-assistant-suggestion{white-space:normal}
+.toolDock .ait-assistant-options p{font-size:12px;color:var(--minor)}
+.toolDock .ait-message p{overflow-wrap:anywhere}
+.railClosed .ait-ui-workbench__body{--ait-ui-ai-width:0px}
+.dockWide .ait-ui-workbench__ai{position:absolute;top:0;right:0;bottom:0;width:var(--ait-ui-ai-width);z-index:16;box-shadow:-8px 0 24px #0513252a}
+.studio .switch{background:var(--stripe);border:1px solid var(--line);border-radius:14px;overflow:hidden;gap:0;padding:0 3px;height:25px}
+.studio .switch button{font-size:12px;padding-block:2px;color:var(--teal)}
+@container tools (min-width:460px){
+ .toolDock .reviewPart,.toolDock .reviewStatus{padding:19px 23px}
+ .memoBox{min-height:120px}
+ .toolDock .proofActions button{font-size:13px}
+ .toolDock .diffProof>div{padding:16px}
+ .toolDock .diffProof strong{font-size:21px}
+ .toolDock .toolTitle strong{font-size:15px}
+}
+@media(max-width:1020px){
+ .studio .ait-ui-workbench__ai{position:absolute;top:0;right:0;bottom:0;width:var(--ait-ui-ai-width);z-index:12;box-shadow:-5px 0 24px #05132536}
+}
+@media(max-width:820px){
+ .studio.dockWide .ait-ui-workbench__ai{width:100%}
+}
+
+.refColumn{width:100%;margin-bottom:9px}
+
+.impactBars button{justify-content:stretch}
+.impactBars button em{justify-self:stretch}
+.toolDock .sameValue{border:1px solid var(--line);border-radius:5px;padding:9px 11px;background:var(--stripe);color:var(--teal)}
+.sameValue small{margin-right:11px}
+.toolDock .transitionStats{padding:10px 12px;border-radius:4px;background:var(--stripe);display:flex;align-items:center;gap:6px;margin:11px 0;color:var(--minor);font-size:12px}
+.transitionStats b{color:var(--fg)}.transitionStats span{color:var(--teal);font-weight:600}
+.calcDelta{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--minor);margin:0 0 12px}.calcDelta b{font-size:13px;color:var(--fg)}
+.toolDock .toolPage .toolScroll{scrollbar-gutter:stable}
+.toolDock .toolPage .reviewScroll{scrollbar-gutter:auto}

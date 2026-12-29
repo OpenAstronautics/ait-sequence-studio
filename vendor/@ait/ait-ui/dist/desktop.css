@@ -1,0 +1,135 @@
+:root{--ait-surface:#fff;--ait-base:#edf2f6;--ait-fg:#142d42;--ait-subtle:#40586a;--ait-line:#c3cfdb;--ait-pick:#d9f1f2;--ait-accent:#00665b;--ait-neutral:#53677d;--ait-progress:#155da6;--ait-warning:#875600;--ait-danger:#a53728;--ait-success:#006653;--ait-on-fill:#fff}
+:root[data-theme=dark]{--ait-surface:#102337;--ait-base:#091521;--ait-fg:#edf6ff;--ait-subtle:#b6c8dc;--ait-line:#435469;--ait-pick:#193c54;--ait-accent:#73ddc1;--ait-neutral:#b8cce1;--ait-progress:#82c9ff;--ait-warning:#ffd269;--ait-danger:#ffa48c;--ait-success:#82e8c6;--ait-on-fill:#071420}
+:root[data-skin=nasa]{--ait-surface:#fffbf1;--ait-base:#efe6d7;--ait-fg:#243447;--ait-subtle:#4f5b68;--ait-line:#d4c3ac;--ait-pick:#f7dfce;--ait-accent:#963c1c}
+:root[data-skin=oled]{--ait-base:#000;--ait-surface:#090a0c;--ait-fg:#fafafa;--ait-subtle:#c5ccd6;--ait-line:#494f54;--ait-pick:#143a38;--ait-accent:#76e4d4}
+.ait-info,.ait-records{color:var(--ait-fg);font-size:14px;text-align:left}
+.ait-info{padding:10px;user-select:text}.ait-info h2{font-size:22px;margin:8px 0 18px}
+.ait-info dl>div,.ait-records article,.ait-info footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--ait-line)}
+.ait-info dt,.ait-records small,.ait-info small{display:block;color:var(--ait-subtle)}.ait-info dd{margin:0}.ait-info footer{justify-content:flex-end;background:none;height:auto}
+.ait-records article{overflow-wrap:anywhere}.ait-records button{margin:3px}
+
+
+:where(.ait-desktop){display:flex;flex-flow:column;height:100%;overflow:hidden;background:var(--ait-base);color:var(--ait-fg);font:14px "Segoe UI","Microsoft YaHei UI",sans-serif}
+:where(.ait-title,.ait-command,.ait-status){display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ait-line);padding-inline:10px;flex:none}
+:where(.ait-title){height:34px;user-select:none}:where(.ait-command){min-height:44px;background:var(--ait-surface)}
+:where(.ait-center){display:flex;min-height:0;flex:1}:where(.ait-center>main){min-width:0;flex:1;overflow:auto}
+.ait-center>.ait-dock{transition:width .2s cubic-bezier(.2,.75,.25,1),transform .2s,opacity .17s,padding .2s;overflow:hidden}
+:where(.ait-dock){flex:none;width:220px;background:var(--ait-base);border-inline-end:1px solid var(--ait-line)}
+:where(main+.ait-dock){width:265px;background:var(--ait-surface);border-inline-start:1px solid var(--ait-line)}
+.ait-dock.fold{width:0!important;opacity:0;pointer-events:none;padding-inline:0!important;border:none!important}
+:where(.ait-status){min-height:26px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.ait-desktop *{transition:none!important;animation:none!important}}
+
+.ait-tool-title{box-sizing:border-box;display:flex;align-items:center;flex:none;height:34px;padding-left:10px;background:var(--ait-base);color:var(--ait-fg);border-bottom:1px solid var(--ait-line);user-select:none;font:13px "Segoe UI","Microsoft YaHei UI",sans-serif}
+.ait-caption{flex:1;display:flex;align-items:center;gap:9px;min-width:0}
+.ait-caption span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ait-window-buttons{display:flex;height:100%}
+.ait-window-buttons button{background:none;border:0;color:inherit;border-radius:0;width:44px;height:100%;padding:0;display:grid;place-items:center}
+.ait-window-buttons button:hover{background:var(--ait-pick)}
+.ait-window-buttons button[data-win=close]:hover{background:#bd2632;color:white}
+
+/* Opt-in, viewport-limited shell. Keep caption and actions reachable at high DPI. */
+.ait-fit-window{box-sizing:border-box;display:flex;flex-direction:column;min-height:0;min-width:0;height:calc(100dvh / var(--ait-zoom,1));max-width:calc(100dvw / var(--ait-zoom,1));overflow:hidden}
+.ait-fit-window :is(.ait-tool-title,.ait-actions){flex:none;min-width:0}
+.ait-fit-window .ait-scroll-body{min-height:0;min-width:0;flex:1;overflow:auto;overflow-wrap:anywhere}
+.ait-fit-window .ait-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.ait-fit-window dialog{box-sizing:border-box;max-height:calc(94dvh / var(--ait-zoom,1));max-width:calc(96dvw / var(--ait-zoom,1));overflow:auto}
+.ait-fit-window :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+.ait-tabs,.ait-tabs [role=tablist],.ait-tab,.ait-assistant-head,.ait-assistant-actions{display:flex;align-items:center;gap:4px;min-width:0}
+.ait-tabs{width:100%;flex:none}
+.ait-tabs [role=tablist]{flex:1;overflow:auto;scrollbar-width:thin}
+.ait-tab{flex:none;gap:0;border-radius:7px}
+.ait-tab:has([aria-selected=true]){background:var(--ait-pick);color:var(--ait-accent)}
+.ait-tabs button{padding:5px 7px;background:none;border:0;color:inherit;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis}
+.ait-tabs button:hover{background:var(--ait-pick)}
+.ait-assistant{box-sizing:border-box;display:flex;flex-direction:column;height:100%;min-height:220px;gap:9px;color:var(--ait-fg);overflow-wrap:anywhere;font-size:14px}
+.ait-assistant-head,.ait-assistant-actions{justify-content:space-between;flex-wrap:wrap}
+.ait-assistant :is(small,summary){color:var(--ait-subtle);font-size:12px}
+.ait-assistant-options{overflow:auto;max-height:45%;flex:none}
+.ait-assistant-options p{color:var(--ait-subtle);margin:0 0 8px;font-size:13px}
+.ait-assistant summary{cursor:pointer}
+.ait-assistant label{display:block;margin:8px 0}
+.ait-assistant input:not([type=checkbox]),.ait-assistant textarea{display:block;box-sizing:border-box;width:100%;min-width:0}
+.ait-assistant textarea{min-height:54px;resize:vertical;max-height:36%;padding:9px}
+.ait-assistant-log{overflow:auto;flex:1 0 60px;scrollbar-width:thin}
+.ait-message{padding:8px;margin-block:5px;border-radius:8px}
+.ait-message.user{background:var(--ait-pick)}
+.ait-message p{margin:3px 0;white-space:pre-wrap}
+.ait-assistant [role=alert]{color:var(--ait-danger)}
+/* Settings use the content pane, not the whole window, as their breakpoint. */
+.ait-settings {
+  --ait-field-height: 32px;
+  --ait-field-gap: 12px;
+  --ait-section-gap: 16px;
+  --ait-field-width: 13.5rem;
+  --ait-panel-pad: 14px;
+  container: ait-settings / inline-size;
+  color: var(--ait-fg);
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ait-settings :where(*, *::before, *::after) { box-sizing: border-box }
+.ait-settings [hidden] { display: none !important }
+.ait-settings .ait-settings-stack { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: var(--ait-section-gap) }
+.ait-settings .ait-settings-block {
+  background: var(--ait-surface);
+  border: 1px solid var(--ait-line);
+  border-radius: 9px;
+  min-width: 0;
+  padding: var(--ait-panel-pad);
+  margin: 0;
+}
+.ait-settings .ait-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,max(var(--ait-field-width),calc(50% - var(--ait-field-gap)))),1fr));
+  gap: var(--ait-field-gap) 16px;
+  align-items: start;
+}
+.ait-settings :is(.ait-settings-grid,.ait-settings-actions) > * { min-width: 0; max-width: 100% }
+.ait-settings .ait-settings-grid > label:not(.ait-settings-check) {
+  display: flex; flex-direction: column; align-items: stretch; gap: 5px; margin: 0;
+  font-size: inherit; color: var(--ait-subtle); line-height: 1.4; overflow-wrap: anywhere;
+}
+.ait-settings .ait-settings-wide { grid-column: 1 / -1 }
+.ait-settings .ait-settings-check {
+  display: flex; align-items: center; gap: 8px; min-height: var(--ait-field-height);
+  margin: 0; line-height: 1.4; overflow-wrap: anywhere;
+}
+.ait-settings .ait-settings-check input[type=checkbox] { margin: 0; flex: none; width: 16px; height: 16px }
+.ait-settings .ait-settings-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
+}
+.ait-settings :is(button,select,textarea,input:not([type=checkbox],[type=radio],[type=range])) {
+  font: inherit; margin: 0; max-width: 100%; min-width: 0; line-height: 1.35;
+  min-height: var(--ait-field-height); padding: 5px 9px; border-radius: 6px;
+}
+.ait-settings :is(select,textarea,input:not([type=checkbox],[type=radio])) { width: 100% }
+.ait-settings :is(select:not([size]),input:not([type=checkbox],[type=radio],[type=range])) { height: var(--ait-field-height) }
+.ait-settings :is(button,input,select,textarea):focus-visible { outline: 2px solid var(--ait-accent); outline-offset: 2px }
+.ait-settings button { height: auto; white-space: normal; overflow-wrap: anywhere }
+.ait-settings textarea { min-height: 4.5em; resize: vertical }
+.ait-settings .ait-settings-scroll { overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; min-width: 0; min-height: 0 }
+.ait-settings .ait-settings-scroll th { position: sticky; top: 0; background: var(--ait-base); z-index: 1 }
+.ait-settings :is(h2,h3,p) { margin: 0; line-height: 1.45 }
+.ait-settings h2 { font-size: 19px }
+.ait-settings h3 { font-size: 14px }
+.ait-settings p { color: var(--ait-subtle); font-size: 13px; overflow-wrap: anywhere }
+@container ait-settings (max-width: 31rem) {
+  .ait-settings :is(.ait-settings-stack,.ait-settings-block) {
+    --ait-field-gap: 10px; --ait-section-gap: 12px; --ait-panel-pad: 12px;
+  }
+}
+.ait-assistant-options select{width:100%;min-width:0;margin-bottom:8px;box-sizing:border-box}
+.ait-assistant-options :is(input:not([type=checkbox]),select){margin-top:4px;min-height:32px}
+.ait-assistant-options input[readonly]{color:var(--ait-subtle)}
+.ait-assistant-options label{font-size:13px}
+.ait-assistant-options details{border-block:1px solid var(--ait-line);padding-block:7px}
+.ait-assistant-options .ait-assistant-share{display:flex;align-items:center;gap:6px}
+.ait-assistant-preview{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ait-subtle);padding:6px;border-left:2px solid var(--ait-accent)}
+.ait-assistant .ait-assistant-suggestion{white-space:normal;text-align:left;max-width:100%;font-size:13px;margin:3px 4px 3px 0}
+.ait-assistant-log [role=alert]{font-size:13px;border-left:3px solid #d19141;padding-inline:7px}
