@@ -1,0 +1,7 @@
+# Preserve encoded fixtures and the exact upstream distributions on Windows.
+examples/** -text
+vendor/** -text
+THIRD-PARTY.txt text eol=lf
+*.ico binary
+*.xlsx binary
+*.zip binary
