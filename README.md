@@ -2,7 +2,9 @@
 
 [开发简报与编译器接入计划](docs/DEVELOPMENT-STATUS.zh-CN.md) · [构建与验证](DEVELOPMENT.md) · [工作区审计](UI-AUDIT-0.1.1.md)
 
-本版本承接 Meridian 0.8 的文件工作区，使用 Rust、Tauri 2、WebView2 和公用 AIT UI、AIT SDK。这是本地桌面应用，使用合成数据完成开发验证，尚未做实际内网验收。原型目录保留。
+AIT Sequence Studio 是面向 Windows 的序列编写、对比和管理工作台，使用 Rust、Tauri 2、WebView2 和公用 AIT UI、AIT SDK。当前为桌面预览版，使用合成数据进行验证。
+
+**开源范围**　Studio 自有代码采用 [Apache-2.0](LICENSE)，署名见 [NOTICE](NOTICE)。第三方组件保留各自的许可。仓库仅提供通用工作台、协议适配和合成示例。提交问题或附件前，请阅读[公开范围与贡献说明](PUBLIC-SCOPE.zh-CN.md)。
 
 ## 开始使用
 

@@ -1,6 +1,7 @@
 {
   "name": "ait-sequence-studio",
   "private": true,
+  "license": "Apache-2.0",
   "version": "0.1.1",
   "scripts": {
     "build": "node src/build.cjs vendor node_modules node_modules node_modules",
